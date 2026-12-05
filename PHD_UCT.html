@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>How Rwanda Built Equitable Healthcare Inside a Fragmented System — Research Briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b56c00;
+      --warning-soft: #fdf2dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      background: var(--background);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navigation Masthead */
+    .masthead {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-sm);
+    }
+    .masthead-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .nav-idx {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-chip-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Hero Metadata strip */
+    .thesis-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .thesis-meta-strip strong {
+      color: var(--on-surface);
+    }
+
+    /* Interactive UHC Cube */
+    .uhc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .uhc-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .cube-face {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .cube-face-pop { fill: var(--data-1); }
+    .cube-face-serv { fill: var(--data-2); }
+    .cube-face-cost { fill: var(--data-3); }
+    .cube-face-outer { fill: none; stroke: var(--outline); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .cube-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-primary);
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .cube-label-dark {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    /* Function Cards */
+    .fn-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .fn-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .fn-analogy {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Global Fragmentation Examples Accordion/Tabs-in-Card */
+    .example-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Interactive Fund Flow SVG */
+    .flow-diagram-wrap {
+      overflow-x: auto;
+      padding-bottom: var(--space-sm);
+    }
+    .flow-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .flow-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .flow-node rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      rx: 4;
+    }
+    .flow-node.node-active rect {
+      fill: var(--secondary);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .flow-node.node-active text {
+      fill: var(--on-primary);
+    }
+    .flow-node.node-dim {
+      opacity: 0.35;
+    }
+    .flow-node text {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .flow-node .node-sub {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+    }
+    .flow-node.node-active .node-sub {
+      fill: var(--primary-container);
+    }
+    .flow-col-title {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .flow-edge {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 1.75;
+      transition: stroke var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .flow-edge.edge-active {
+      stroke: var(--data-2);
+      stroke-width: 2.75;
+      opacity: 1;
+    }
+    .flow-edge.edge-dim {
+      opacity: 0.18;
+    }
+    .flow-edge-warning {
+      stroke-dasharray: 5 3;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-highlight {
+      background: var(--secondary-soft);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .control-select {
+      min-height: 44px;
+      padding: var(--space-xs) 2.25rem var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Concentration Index Visual Scale */
+    .ci-scale-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 16px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline);
+      position: relative;
+      margin: var(--space-sm) 0;
+    }
+    .ci-left { background: var(--positive-soft); }
+    .ci-right { background: var(--error-soft); }
+    .ci-marker {
+      position: absolute;
+      top: -4px;
+      width: 4px;
+      height: 22px;
+      background: var(--primary);
+      transition: left var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Module */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.opt-correct {
+      background: var(--positive-soft);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .quiz-option.opt-wrong {
+      background: var(--error-soft);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.fb-correct {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.fb-wrong {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Policy Roadmap Cards */
+    .policy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Collapsible Details */
+    details.method-drawer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    details.method-drawer summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .two-col-asymmetric,
+      .two-col-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- NAVIGATION & MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-brand">
+          <span class="dossier-pill">Research Briefing</span>
+          <span class="dossier-meta">UCT PhD Thesis · Health Economics · 2025</span>
+        </div>
+        <nav aria-label="Section navigation">
+          <ul class="nav-menu">
+            <li><a class="nav-link" href="#sec-uhc"><span class="nav-idx">01</span> Overview &amp; UHC</a></li>
+            <li><a class="nav-link" href="#sec-functions"><span class="nav-idx">02</span> 3 Financing Functions</a></li>
+            <li><a class="nav-link" href="#sec-flows"><span class="nav-idx">03</span> Fund Flows</a></li>
+            <li><a class="nav-link" href="#sec-schemes"><span class="nav-idx">04</span> Scheme Comparator</a></li>
+            <li><a class="nav-link" href="#sec-bia"><span class="nav-idx">05</span> Equity Evidence</a></li>
+            <li><a class="nav-link" href="#sec-policy"><span class="nav-idx">06</span> Policy &amp; Quiz</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <h1 class="hero-title">How Rwanda Built Equitable Healthcare Inside a Fragmented System</h1>
+      <p class="standfirst">
+        An accessible guide to Dr. Alex Hakuzimana’s doctoral research on Rwanda’s health financing architecture, insurance fragmentation, and why public clinic access remained fair across income groups.
+      </p>
+
+      <div class="thesis-meta-strip">
+        <span><strong>Author:</strong> Dr. Alex Hakuzimana (MD, MPH, MBA)</span>
+        <span><strong>Institution:</strong> Health Economics Division, University of Cape Town (Jan 2025)</span>
+        <span><strong>Methods:</strong> Scoping Review (82 studies) · Qualitative Case Study · Benefit Incidence Analysis (EICV 2 &amp; 3)</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="dossier-meta">National Insurance Coverage</div>
+          <div class="value">93.3%</div>
+          <div class="prose-muted">Up to 86.9% in CBHI (Mutuelles) &amp; 5% in RSSB Medical Scheme (2021/22).</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Domestic Health Funding</div>
+          <div class="value">57.6%</div>
+          <div class="prose-muted">Share of current health spending funded domestically in 2019/20, up from 32% in 2010/11.</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Out-of-Pocket Share</div>
+          <div class="value">4.5%</div>
+          <div class="prose-muted">Direct household spending fell from 11% in 2010/11, cutting catastrophic costs.</div>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">Public Care Inequality (CI)</div>
+          <div class="value">-0.010</div>
+          <div class="prose-muted">Statistically zero inequality in 2011 public service use despite fragmented pools.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: WHY RWANDA'S STORY MATTERS & UHC CUBE -->
+    <section id="sec-uhc" aria-labelledby="title-uhc">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · Context &amp; Paradox</span>
+        <span class="dossier-meta">Universal Health Coverage · Health Gains 2000–2022</span>
+      </div>
+
+      <h2 id="title-uhc" class="section-title">A surprising puzzle: fragmented money, yet fair access to public clinics</h2>
+      <p class="standfirst">
+        Most health economics theory warns that splitting healthcare money into separate insurance pots hurts the poor. Rwanda’s experience complicates that rule.
+      </p>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <p class="prose">
+            Over the past two decades, Rwanda transformed its health outcomes. Infant mortality dropped from <strong>85 to 33 deaths per 1,000 live births</strong> between 2005/06 and 2019/20, maternal deaths fell from <strong>705 to 203 per 100,000 live births</strong>, and skilled birth attendance rose from <strong>30% to 89%</strong> by 2021/22.
+          </p>
+          <p class="prose">
+            Yet behind those gains lies a complex puzzle. Like many low- and middle-income countries (LMICs), Rwanda finances its healthcare through multiple separate streams: government tax budgets, donor-funded vertical disease programs (such as HIV, malaria, and tuberculosis), a massive community insurance scheme for informal workers, and separate formal-sector insurance plans for civil servants, soldiers, and private employees.
+          </p>
+          <p class="prose">
+            Health policy experts call this <strong>health financing fragmentation</strong>. Dr. Hakuzimana’s thesis asks two central questions for beginners and policymakers alike: <em>How fragmented is Rwanda’s health financing system, and did that fragmentation stop poorer citizens from using public healthcare?</em>
+          </p>
+
+          <div class="aside-box">
+            <span class="index-num">BEGINNER CONCEPT</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);">What is Universal Health Coverage (UHC)?</h3>
+            <p style="margin: 0; font-size: 0.95rem;">
+              The World Health Organization defines UHC as ensuring all people can use the quality health services they need without suffering financial hardship. Economists visualize UHC as a 3D cube: expanding <strong>who is covered</strong>, <strong>which services are included</strong>, and <strong>how much of the bill is prepaid</strong>. Click any dimension on the cube to inspect how Rwanda performs.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Interactive Concept · The UHC Cube</div>
+          <h3 class="subhead">Explore the Three Dimensions of Universal Health Coverage</h3>
+
+          <div class="uhc-controls" role="group" aria-label="Select UHC cube dimension">
+            <button type="button" class="btn btn-secondary btn-toggle active" id="uhc-btn-pop" onclick="selectUhcDimension('pop')" aria-pressed="true">1. Population Coverage</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="uhc-btn-serv" onclick="selectUhcDimension('serv')" aria-pressed="false">2. Service Package</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="uhc-btn-cost" onclick="selectUhcDimension('cost')" aria-pressed="false">3. Financial Protection</button>
+          </div>
+
+          <svg class="uhc-svg" viewBox="0 0 420 265" role="img" aria-label="Interactive diagram of the Universal Health Coverage cube">
+            <!-- Outer UHC Target Cube wireframe -->
+            <polygon class="cube-face-outer" points="95,45 315,45 375,85 155,85" />
+            <polygon class="cube-face-outer" points="315,45 375,85 375,220 315,180" />
+            <rect class="cube-face-outer" x="95" y="45" width="220" height="135" />
+            <line class="cube-face-outer" x1="95" y1="180" x2="155" y2="220" />
+            <line class="cube-face-outer" x1="155" y1="85" x2="155" y2="220" />
+            <line class="cube-face-outer" x1="155" y1="220" x2="375" y2="220" />
+
+            <!-- Inner Pooled Funds Cube (interactive faces) -->
+            <!-- Top Face: Population -->
+            <polygon id="cube-face-pop" class="cube-face cube-face-pop" points="95,95 275,95 330,130 150,130" onclick="selectUhcDimension('pop')" />
+            <!-- Front Face: Financial Protection / Cost -->
+            <rect id="cube-face-cost" class="cube-face cube-face-cost" x="95" y="95" width="180" height="85" onclick="selectUhcDimension('cost')" />
+            <!-- Side Face: Services Covered -->
+            <polygon id="cube-face-serv" class="cube-face cube-face-serv" points="275,95 330,130 330,215 275,180" onclick="selectUhcDimension('serv')" />
+
+            <!-- Labels -->
+            <text class="cube-label" x="212" y="116" text-anchor="middle">Population (~93%)</text>
+            <text class="cube-label" x="185" y="142" text-anchor="middle">Prepaid Pooled Funds</text>
+            <text class="cube-label-dark" x="302" y="158" text-anchor="middle">Services</text>
+
+            <!-- Outer Axis Annotations -->
+            <text class="cube-label-dark" x="205" y="34" text-anchor="middle">Width: Who is covered?</text>
+            <text class="cube-label-dark" x="382" y="152" text-anchor="start" transform="rotate(-90 388 152)">Depth: Services</text>
+            <text class="cube-label-dark" x="115" y="238" text-anchor="start">Height: Out-of-pocket costs vs. pooled coverage</text>
+          </svg>
+
+          <div id="uhc-detail-box" class="aside-box" style="margin-top: var(--space-md);">
+            <span class="tag-chip tag-chip-secondary" id="uhc-detail-tag">Dimension 1 of 3</span>
+            <h4 class="subhead" id="uhc-detail-title" style="margin-top: var(--space-xs);">Population Coverage: High enrolment, segmented pools</h4>
+            <p id="uhc-detail-text" style="margin: 0; font-size: 0.94rem;">
+              By 2021/22, 93.3% of Rwandans held health insurance—led by Community-Based Health Insurance (CBHI, 86.9%) for rural and informal households, RSSB Medical Scheme (5%) for formal workers, plus Military Medical Insurance and private plans. However, separate pools mean rich and poor groups do not share financial risk equally.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Funding Shift Chart -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="two-col-split">
+          <div>
+            <div class="dossier-meta">Data Evidence · Table 2.2 (HRTT / Ministry of Health)</div>
+            <h3 class="subhead">Rwanda Shifted Health Funding Toward Domestic Sources (2010–2020)</h3>
+            <p class="prose-muted">
+              Between 2010/11 and 2019/20, domestic funding rose from <strong>32% to 57.6%</strong> of Current Health Expenditure (CHE), while external donor reliance dropped from <strong>68% to 42.4%</strong> and direct out-of-pocket spending fell from <strong>11% to 4.5%</strong>. Still, a ~42% reliance on external aid leaves the health budget exposed to donor shifts.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <span class="tag-chip tag-chip-secondary">CHE per capita: $45 → $56</span>
+              <span class="tag-chip">CHE % of GDP: 6.4% → 6.7%</span>
+            </div>
+          </div>
+          <div class="chart-box" style="min-height: 260px;">
+            <canvas id="fundingShiftChart" aria-label="Stacked bar chart showing Rwanda health funding sources from 2010 to 2020"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THE 3 HEALTH FINANCING FUNCTIONS & FRAGMENTATION -->
+    <section id="sec-functions" aria-labelledby="title-functions">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · Core Concepts</span>
+        <span class="dossier-meta">WHO Framework · Scoping Review (82 Studies)</span>
+      </div>
+
+      <h2 id="title-functions" class="section-title">How health money works: three core functions and where fragmentation breaks them</h2>
+      <p class="standfirst">
+        Every country’s health financing system performs three jobs—raising money, pooling it, and buying care. Fragmentation happens when each job splits into uncoordinated silos.
+      </p>
+
+      <div class="card-grid">
+        <article class="fn-card">
+          <div class="fn-card-header">
+            <span class="index-num">FUNCTION 01</span>
+            <span class="tag-chip">Where money comes from</span>
+          </div>
+          <h3 class="subhead">1. Revenue Raising</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            How a system collects funds from households, businesses, and international partners—through general taxes, payroll deductions, voluntary premiums, donor grants, or direct out-of-pocket fees at clinics.
+          </p>
+          <div class="fn-analogy">
+            <strong>Everyday analogy:</strong> Filling the household water tank from multiple taps—rainwater (donors), municipal pipes (taxes), and buckets bought at the gate (out-of-pocket fees).
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Rwanda’s fragmentation issue:</strong> Limited domestic tax space forces reliance on dozens of separate donor grants (~42.4% of CHE) and flat co-payments that hit lower-income families harder than wealthy ones.
+          </p>
+        </article>
+
+        <article class="fn-card">
+          <div class="fn-card-header">
+            <span class="index-num">FUNCTION 02</span>
+            <span class="tag-chip tag-chip-secondary">How risk is shared</span>
+          </div>
+          <h3 class="subhead">2. Resource Pooling</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Accumulating prepaid funds into shared pots so that healthy people help pay for sick people (<em>risk cross-subsidy</em>) and higher earners help subsidise lower earners (<em>income cross-subsidy</em>).
+          </p>
+          <div class="fn-analogy">
+            <strong>Everyday analogy:</strong> Instead of one giant community umbrella covering everyone in a storm, each neighbourhood or workplace holds a separate umbrella of a different size.
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Rwanda’s fragmentation issue:</strong> Formal workers (RSSB), soldiers (MMI), and private enrollees sit in well-funded pools (~US$59–$196/person), while 86.9% of citizens share the underfunded CBHI pool (~US$3.64/person in 2019).
+          </p>
+        </article>
+
+        <article class="fn-card">
+          <div class="fn-card-header">
+            <span class="index-num">FUNCTION 03</span>
+            <span class="tag-chip tag-chip-positive">How care is bought</span>
+          </div>
+          <h3 class="subhead">3. Strategic Purchasing</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Transferring pooled money to clinics and hospitals to deliver defined benefit packages—deciding <em>what</em> services to buy, <em>from whom</em>, and <em>how</em> providers get paid (salaries, budgets, capitation, or per-service bills).
+          </p>
+          <div class="fn-analogy">
+            <strong>Everyday analogy:</strong> A town buying groceries for families: if five agencies pay different prices using different vouchers, shops get confused or overcharge.
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong>Rwanda’s fragmentation issue:</strong> All insurers pay clinics via <em>Fee-for-Service</em> (encouraging extra billable procedures), CBHI covers only generic essential drugs while RSSB covers branded drugs, and overlapping agencies dilute price bargaining.
+          </p>
+        </article>
+      </div>
+
+      <!-- Real-World Global Comparison from Chapter 3 -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-meta">Global Context · Scoping Review Findings (Chapter 3)</div>
+        <h3 class="subhead">Real-World Examples: Fragmentation Is a Global Challenge</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+          Dr. Hakuzimana’s scoping review of 82 records across Africa, Asia, Europe, and the Americas shows how different histories create fragmented pools. Select a country to compare its experience with Rwanda:
+        </p>
+
+        <div class="example-pills" role="group" aria-label="Choose a country example">
+          <button type="button" class="btn btn-secondary btn-toggle active" id="ex-btn-rwanda" onclick="selectCountryExample('rwanda')" aria-pressed="true">Rwanda (Pool Consolidation)</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="ex-btn-tanzania" onclick="selectCountryExample('tanzania')" aria-pressed="false">Tanzania &amp; Senegal</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="ex-btn-china" onclick="selectCountryExample('china')" aria-pressed="false">China</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="ex-btn-usa" onclick="selectCountryExample('usa')" aria-pressed="false">United States</button>
+        </div>
+
+        <div id="country-example-panel" class="aside-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <h4 class="subhead" id="ex-title" style="margin: 0;">Rwanda: Merged 30 district CBHI pools in 2015, yet scheme tiers remain</h4>
+            <span class="tag-chip tag-chip-secondary" id="ex-badge">Sub-Saharan Africa</span>
+          </div>
+          <p id="ex-body" style="margin: var(--space-sm) 0 0 0; font-size: 0.95rem;">
+            Before 2015, Rwanda’s Community-Based Health Insurance operated across 30 separate district pools. Transferring CBHI management to the Rwanda Social Security Board (RSSB) in 2015 consolidated those geographic pools, improving portability nationwide. However, CBHI still operates separately from the RSSB formal-sector scheme, MMI, private insurers, and vertical donor programs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE VISUAL BREAKDOWN OF FUND FLOWS -->
+    <section id="sec-flows" aria-labelledby="title-flows">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · Fund Flows</span>
+        <span class="dossier-meta">Adapted from Figure 2.9 &amp; Chapter 4 · Interactive Architecture</span>
+      </div>
+
+      <h2 id="title-flows" class="section-title">Follow the money: how funds flow—and fragment—across Rwanda’s health system</h2>
+      <p class="standfirst">
+        Click any box in the diagram below to trace how money moves from taxpayers, households, and donors through separate pools and payment methods to hospitals and health centres.
+      </p>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="dossier-meta">Interactive Schematic · Click any node to highlight connections</span>
+          <button type="button" class="btn btn-secondary" onclick="selectFlowNode('all')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.85rem;">Reset View</button>
+        </div>
+
+        <div class="flow-diagram-wrap">
+          <svg class="flow-svg" viewBox="0 0 880 390" role="img" aria-label="Interactive diagram of fund flows in Rwanda's health sector">
+            <!-- Column Headings -->
+            <text class="flow-col-title" x="85" y="22" text-anchor="middle">1. Revenue Sources</text>
+            <text class="flow-col-title" x="315" y="22" text-anchor="middle">2. Pooling Agents</text>
+            <text class="flow-col-title" x="560" y="22" text-anchor="middle">3. Payment Mechanisms</text>
+            <text class="flow-col-title" x="790" y="22" text-anchor="middle">4. Health Providers</text>
+
+            <!-- EDGES (drawn behind nodes) -->
+            <!-- Sources -> Pools -->
+            <path id="edge-tax-gov" class="flow-edge" data-nodes="src-tax,pool-gov" d="M 160 72 C 205 72, 200 68, 240 68" />
+            <path id="edge-tax-cbhi" class="flow-edge" data-nodes="src-tax,pool-cbhi" d="M 160 78 C 205 78, 200 135, 240 135" />
+            <path id="edge-hh-cbhi" class="flow-edge" data-nodes="src-hh,pool-cbhi" d="M 160 148 C 205 148, 200 142, 240 142" />
+            <path id="edge-hh-rssb" class="flow-edge" data-nodes="src-hh,pool-rssb" d="M 160 156 C 205 156, 200 208, 240 208" />
+            <path id="edge-hh-mmi" class="flow-edge" data-nodes="src-hh,pool-mmi" d="M 160 164 C 200 164, 205 268, 240 268" />
+            <path id="edge-hh-priv" class="flow-edge" data-nodes="src-hh,pool-priv" d="M 160 170 C 195 170, 200 328, 240 328" />
+            <path id="edge-donor-gov" class="flow-edge" data-nodes="src-donor,pool-gov" d="M 160 245 C 200 245, 205 80, 240 80" />
+            <path id="edge-donor-cbhi" class="flow-edge" data-nodes="src-donor,pool-cbhi" d="M 160 250 C 200 250, 205 150, 240 150" />
+            <path id="edge-donor-proj" class="flow-edge flow-edge-warning" data-nodes="src-donor,pool-donor" d="M 160 260 C 200 260, 205 372, 240 372" />
+            <!-- OOP direct -->
+            <path id="edge-oop-direct" class="flow-edge flow-edge-warning" data-nodes="src-oop,pay-oop" d="M 160 340 C 310 355, 410 345, 485 330" />
+
+            <!-- Pools -> Payments -->
+            <path id="edge-gov-line" class="flow-edge" data-nodes="pool-gov,pay-line" d="M 390 68 C 435 68, 440 72, 485 72" />
+            <path id="edge-gov-pbf" class="flow-edge" data-nodes="pool-gov,pay-pbf" d="M 390 78 C 435 78, 440 142, 485 142" />
+            <path id="edge-cbhi-ffs" class="flow-edge" data-nodes="pool-cbhi,pay-ffs" d="M 390 142 C 435 142, 440 212, 485 212" />
+            <path id="edge-rssb-ffs" class="flow-edge" data-nodes="pool-rssb,pay-ffs" d="M 390 208 C 435 208, 440 218, 485 218" />
+            <path id="edge-mmi-ffs" class="flow-edge" data-nodes="pool-mmi,pay-ffs" d="M 390 268 C 435 268, 440 224, 485 224" />
+            <path id="edge-priv-ffs" class="flow-edge" data-nodes="pool-priv,pay-ffs" d="M 390 328 C 435 328, 440 230, 485 230" />
+            <!-- Cross-subsidy arrow RSSB/Private -> CBHI -->
+            <path id="edge-cross-sub" class="flow-edge" data-nodes="pool-rssb,pool-cbhi" d="M 240 204 C 218 190, 218 158, 240 146" />
+            <path id="edge-donor-vert" class="flow-edge flow-edge-warning" data-nodes="pool-donor,pay-vert" d="M 390 370 C 435 370, 440 282, 485 282" />
+
+            <!-- Payments -> Providers -->
+            <path id="edge-line-hosp" class="flow-edge" data-nodes="pay-line,prov-hosp" d="M 635 72 C 675 72, 680 80, 715 80" />
+            <path id="edge-line-hc" class="flow-edge" data-nodes="pay-line,prov-hc" d="M 635 82 C 675 82, 680 185, 715 185" />
+            <path id="edge-pbf-hosp" class="flow-edge" data-nodes="pay-pbf,prov-hosp" d="M 635 142 C 675 142, 680 92, 715 92" />
+            <path id="edge-pbf-hc" class="flow-edge" data-nodes="pay-pbf,prov-hc" d="M 635 152 C 675 152, 680 195, 715 195" />
+            <path id="edge-ffs-hosp" class="flow-edge" data-nodes="pay-ffs,prov-hosp" d="M 635 212 C 675 212, 680 105, 715 105" />
+            <path id="edge-ffs-hc" class="flow-edge" data-nodes="pay-ffs,prov-hc" d="M 635 220 C 675 220, 680 205, 715 205" />
+            <path id="edge-ffs-priv" class="flow-edge" data-nodes="pay-ffs,prov-priv" d="M 635 228 C 675 228, 680 295, 715 295" />
+            <path id="edge-vert-hosp" class="flow-edge flow-edge-warning" data-nodes="pay-vert,prov-hosp" d="M 635 278 C 675 278, 680 118, 715 118" />
+            <path id="edge-vert-hc" class="flow-edge flow-edge-warning" data-nodes="pay-vert,prov-hc" d="M 635 286 C 675 286, 680 218, 715 218" />
+            <path id="edge-oop-hc" class="flow-edge flow-edge-warning" data-nodes="pay-oop,prov-hc" d="M 635 326 C 675 326, 680 230, 715 230" />
+            <path id="edge-oop-priv" class="flow-edge flow-edge-warning" data-nodes="pay-oop,prov-priv" d="M 635 336 C 675 336, 680 310, 715 310" />
+
+            <!-- NODES: COL 1 (Revenue Sources) -->
+            <g id="node-src-tax" class="flow-node" onclick="selectFlowNode('src-tax')">
+              <rect x="10" y="45" width="150" height="52" />
+              <text x="20" y="66">General Tax Revenues</text>
+              <text class="node-sub" x="20" y="84">RRA · 15.3% of govt budget</text>
+            </g>
+            <g id="node-src-hh" class="flow-node" onclick="selectFlowNode('src-hh')">
+              <rect x="10" y="125" width="150" height="58" />
+              <text x="20" y="146">Households &amp; Employers</text>
+              <text class="node-sub" x="20" y="164">Ubudehe &amp; Payroll levies</text>
+            </g>
+            <g id="node-src-donor" class="flow-node" onclick="selectFlowNode('src-donor')">
+              <rect x="10" y="220" width="150" height="56" />
+              <text x="20" y="241">External Donors</text>
+              <text class="node-sub" x="20" y="259">42.4% of CHE (US, Global Fund)</text>
+            </g>
+            <g id="node-src-oop" class="flow-node" onclick="selectFlowNode('src-oop')">
+              <rect x="10" y="310" width="150" height="52" />
+              <text x="20" y="331">Direct Out-of-Pocket</text>
+              <text class="node-sub" x="20" y="349">Co-payments &amp; uninsured (4.5%)</text>
+            </g>
+
+            <!-- NODES: COL 2 (Pooling Agents) -->
+            <g id="node-pool-gov" class="flow-node" onclick="selectFlowNode('pool-gov')">
+              <rect x="240" y="42" width="150" height="52" />
+              <text x="250" y="63">MINECOFIN &amp; MOH</text>
+              <text class="node-sub" x="250" y="81">Central &amp; District budgets</text>
+            </g>
+            <g id="node-pool-cbhi" class="flow-node" onclick="selectFlowNode('pool-cbhi')">
+              <rect x="240" y="114" width="150" height="54" />
+              <text x="250" y="135">CBHI (Mutuelles)</text>
+              <text class="node-sub" x="250" y="153">86.9% pop · $3.64/cap (2019)</text>
+            </g>
+            <g id="node-pool-rssb" class="flow-node" onclick="selectFlowNode('pool-rssb')">
+              <rect x="240" y="184" width="150" height="50" />
+              <text x="250" y="204">RSSB Medical (RAMA)</text>
+              <text class="node-sub" x="250" y="222">5% pop · $112.50/cap (2019)</text>
+            </g>
+            <g id="node-pool-mmi" class="flow-node" onclick="selectFlowNode('pool-mmi')">
+              <rect x="240" y="246" width="150" height="46" />
+              <text x="250" y="266">MMI &amp; MIS-UR</text>
+              <text class="node-sub" x="250" y="283">Military, police &amp; university</text>
+            </g>
+            <g id="node-pool-priv" class="flow-node" onclick="selectFlowNode('pool-priv')">
+              <rect x="240" y="304" width="150" height="44" />
+              <text x="250" y="323">Private Insurers</text>
+              <text class="node-sub" x="250" y="339">Corporate &amp; expat plans</text>
+            </g>
+            <g id="node-pool-donor" class="flow-node" onclick="selectFlowNode('pool-donor')">
+              <rect x="240" y="355" width="150" height="32" />
+              <text x="250" y="375">Vertical Project Pools</text>
+            </g>
+
+            <!-- NODES: COL 3 (Payment Mechanisms) -->
+            <g id="node-pay-line" class="flow-node" onclick="selectFlowNode('pay-line')">
+              <rect x="485" y="45" width="150" height="52" />
+              <text x="495" y="66">Line-Item Budgets</text>
+              <text class="node-sub" x="495" y="84">Staff salaries &amp; infrastructure</text>
+            </g>
+            <g id="node-pay-pbf" class="flow-node" onclick="selectFlowNode('pay-pbf')">
+              <rect x="485" y="116" width="150" height="52" />
+              <text x="495" y="137">Pay-for-Performance</text>
+              <text class="node-sub" x="495" y="155">Output &amp; quality bonuses</text>
+            </g>
+            <g id="node-pay-ffs" class="flow-node" onclick="selectFlowNode('pay-ffs')">
+              <rect x="485" y="188" width="150" height="56" />
+              <text x="495" y="209">Fee-for-Service (FFS)</text>
+              <text class="node-sub" x="495" y="227">All insurers · risks overbilling</text>
+            </g>
+            <g id="node-pay-vert" class="flow-node" onclick="selectFlowNode('pay-vert')">
+              <rect x="485" y="260" width="150" height="46" />
+              <text x="495" y="280">Disease-Specific Aid</text>
+              <text class="node-sub" x="495" y="297">HIV, TB, malaria, vaccines</text>
+            </g>
+            <g id="node-pay-oop" class="flow-node" onclick="selectFlowNode('pay-oop')">
+              <rect x="485" y="316" width="150" height="44" />
+              <text x="495" y="335">Point-of-Care Fees</text>
+              <text class="node-sub" x="495" y="351">RWF 200 flat / 10–15% bill</text>
+            </g>
+
+            <!-- NODES: COL 4 (Providers) -->
+            <g id="node-prov-hosp" class="flow-node" onclick="selectFlowNode('prov-hosp')">
+              <rect x="715" y="55" width="155" height="82" />
+              <text x="725" y="78">Public Hospitals</text>
+              <text class="node-sub" x="725" y="96">8 National Referral</text>
+              <text class="node-sub" x="725" y="111">4 Provincial · 40 District</text>
+              <text class="node-sub" x="725" y="126">CPA specialised package</text>
+            </g>
+            <g id="node-prov-hc" class="flow-node" onclick="selectFlowNode('prov-hc')">
+              <rect x="715" y="160" width="155" height="86" />
+              <text x="725" y="183">Primary Care Network</text>
+              <text class="node-sub" x="725" y="201">510 Health Centres (MPA)</text>
+              <text class="node-sub" x="725" y="216">1,222 Health Posts</text>
+              <text class="node-sub" x="725" y="231">Core entry for rural poor</text>
+            </g>
+            <g id="node-prov-priv" class="flow-node" onclick="selectFlowNode('prov-priv')">
+              <rect x="715" y="270" width="155" height="72" />
+              <text x="725" y="293">Private For-Profit</text>
+              <text class="node-sub" x="725" y="311">8 Hospitals · 164 Clinics</text>
+              <text class="node-sub" x="725" y="326">Mostly urban (Kigali)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="flow-detail-box" class="aside-box" style="margin-top: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h4 class="subhead" id="flow-detail-title" style="margin: 0;">System Overview: Four Streams Converging on Public Facilities</h4>
+            <span class="tag-chip tag-chip-secondary" id="flow-detail-tag">Full Architecture</span>
+          </div>
+          <p id="flow-detail-text" style="margin: var(--space-xs) 0 0 0; font-size: 0.95rem;">
+            A single public hospital or health centre in Rwanda receives money through multiple uncoordinated pipelines: government line-item budgets for salaries, performance-based bonuses, fee-for-service reimbursements from separate insurers, off-budget donor disease projects (dashed lines), and patient co-payments. Click any box above to examine its specific role and fragmentation risk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE HEALTH FINANCING SCHEME COMPARATOR -->
+    <section id="sec-schemes" aria-labelledby="title-schemes">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · Scheme Comparator</span>
+        <span class="dossier-meta">Tables 2.3–2.6 &amp; Chapter 4 · Interactive Simulator</span>
+      </div>
+
+      <h2 id="title-schemes" class="section-title">Inside Rwanda’s insurance landscape: equal goals, unequal financial muscle</h2>
+      <p class="standfirst">
+        Rwanda achieved 93.3% insurance coverage, but citizens are divided into distinct schemes with sharply different premiums, drug benefits, administrative costs, and per-person budgets.
+      </p>
+
+      <!-- Interactive Patient Cost & Coverage Simulator -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-meta">Interactive Tool · Patient Scenario Simulator</div>
+        <h3 class="subhead">See How Insurance Affiliation Changes What a Patient Pays and Receives</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          Select a resident profile and care setting below to compare annual premiums, co-payments at the clinic, medicine coverage, and the financial capacity of their risk pool based on thesis data (Tables 2.3–2.5 &amp; Chapter 4).
+        </p>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label" for="sim-profile">Citizen Profile &amp; Scheme</label>
+            <select class="control-select" id="sim-profile" onchange="updateSchemeSimulator()">
+              <option value="cbhi1">CBHI — Ubudehe Category I (Lowest-income rural household)</option>
+              <option value="cbhi23">CBHI — Ubudehe Category II &amp; III (Informal / rural worker)</option>
+              <option value="cbhi4">CBHI — Ubudehe Category IV (Higher-income informal)</option>
+              <option value="rssb">RSSB Medical Scheme / RAMA (Civil servant or formal employee)</option>
+              <option value="mmi">Military Medical Insurance / MMI (Military, police &amp; family)</option>
+              <option value="private">Private Health Insurance (Corporate / expatriate)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-care">Care Level Needed</label>
+            <select class="control-select" id="sim-care" onchange="updateSchemeSimulator()">
+              <option value="hc">Primary Care Visit (Health Centre — MPA)</option>
+              <option value="hosp">Hospital Care (District / Referral — CPA, est. RWF 50,000 bill)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: 0;">
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <div class="dossier-meta">Annual / Monthly Contribution</div>
+            <div id="sim-out-premium" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.4rem; margin-top: var(--space-xs);">RWF 0 paid by household</div>
+            <div id="sim-out-premium-note" class="prose-muted" style="font-size: 0.88rem; margin-top: var(--space-xs);">RWF 3,000/person fully subsidised by Government &amp; Global Fund.</div>
+          </div>
+
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <div class="dossier-meta">Out-of-Pocket at Visit</div>
+            <div id="sim-out-copay" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.4rem; margin-top: var(--space-xs); color: var(--positive);">RWF 0 (Exempted)</div>
+            <div id="sim-out-copay-note" class="prose-muted" style="font-size: 0.88rem; margin-top: var(--space-xs);">Category I members are exempt from clinic co-payments, though ambulance transport (10% of RWF 400/km) still applies.</div>
+          </div>
+
+          <div class="aside-box" style="border-radius: var(--rounded-lg);">
+            <div class="dossier-meta">Pool Funding Per Member</div>
+            <div id="sim-out-percap" style="font-family: var(--font-headline); font-weight: 600; font-size: 1.4rem; margin-top: var(--space-xs);">US$ 3.64 (2019)</div>
+            <div id="sim-out-percap-note" class="prose-muted" style="font-size: 0.88rem; margin-top: var(--space-xs);">Covers generic essential medicines at public facilities; vertical programs (HIV, TB, malaria, vaccines) are funded separately.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Chart + Sortable/Filterable Table -->
+      <div class="two-col-split" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-meta">Data Evidence · Table 2.5</div>
+          <h3 class="subhead">Funding Per Enrollee: A 31-Fold Gap Between CBHI and Formal Schemes</h3>
+          <p class="prose-muted" style="font-size: 0.92rem;">
+            In 2012, RSSB Medical Scheme had nearly 10× more funding per person than CBHI ($39.22 vs. $4.30). By 2019, that gap widened to <strong>31×</strong> ($112.50 vs. $3.64) while CBHI ran chronic deficits (RWF 24.5B in 2019).
+          </p>
+          <div class="chart-box" style="min-height: 270px;">
+            <canvas id="perCapitaChart" aria-label="Bar chart comparing per-capita funding across insurance schemes"></canvas>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">Data Evidence · Table 2.6</div>
+          <h3 class="subhead">Administrative Costs: Multi-Pool Overhead (2012)</h3>
+          <p class="prose-muted" style="font-size: 0.92rem;">
+            Running separate schemes with fee-for-service billing drives high administrative overhead—reaching <strong>49.2% for RSSB</strong> and <strong>54% for MMI</strong> in 2012, compared to 15.3% for CBHI.
+          </p>
+          <div class="chart-box" style="min-height: 270px;">
+            <canvas id="adminCostChart" aria-label="Bar chart comparing administrative costs as a percentage across insurance schemes"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-side Scheme Table -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="dossier-meta">Reference Matrix · Tables 2.3 &amp; 2.5</div>
+            <h3 class="subhead" style="margin: 0;">Complete Comparison of Rwanda’s Health Insurance Schemes</h3>
+          </div>
+          <div class="control-group" style="min-width: 210px;">
+            <label class="control-label" for="table-highlight">Highlight Scheme</label>
+            <select class="control-select" id="table-highlight" onchange="highlightSchemeRow(this.value)">
+              <option value="none">Show all equally</option>
+              <option value="cbhi">CBHI (Mutuelles de Santé)</option>
+              <option value="rssb">RSSB Medical Scheme (RAMA)</option>
+              <option value="mmi">Military Medical Insurance (MMI)</option>
+              <option value="misur">MIS-UR (University)</option>
+              <option value="private">Private Schemes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scheme (Est.)</th>
+                <th>Oversight</th>
+                <th>Target Population</th>
+                <th>Premium / Contribution</th>
+                <th>Co-payment</th>
+                <th>Per Capita (2012 / 2019)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-cbhi">
+                <td><strong>CBHI / Mutuelles</strong><br><span class="prose-muted">2004 (2015→RSSB)</span></td>
+                <td>RSSB</td>
+                <td>Informal &amp; rural majority (86.9% of pop in 2021/22)</td>
+                <td>Ubudehe tiers: RWF 3,000 (Cat I subsidised; Cat II–III) or RWF 7,000 (Cat IV) / yr</td>
+                <td>RWF 200 flat at health centre; 10% at hospital (Cat I exempt)</td>
+                <td>$4.30 / $3.64</td>
+              </tr>
+              <tr id="row-rssb">
+                <td><strong>RSSB Medical (RAMA)</strong><br><span class="prose-muted">1999 (2011 merged)</span></td>
+                <td>RSSB</td>
+                <td>Civil servants, pensioners &amp; private firms (~5% of pop)</td>
+                <td>15% of basic salary (7.5% employee + 7.5% employer)</td>
+                <td>15% of medical care &amp; prescribed medicine bill</td>
+                <td>$39.22 / $112.50</td>
+              </tr>
+              <tr id="row-mmi">
+                <td><strong>Military Medical (MMI)</strong><br><span class="prose-muted">2005</span></td>
+                <td>Ministry of Defense</td>
+                <td>Military, national police, correctional staff &amp; dependents (~1.05% insured)</td>
+                <td>22.5% of basic salary (5% employee + 17.5% employer)</td>
+                <td>15% of service costs</td>
+                <td>$59.00 / —</td>
+              </tr>
+              <tr id="row-misur">
+                <td><strong>MIS-UR</strong><br><span class="prose-muted">2002</span></td>
+                <td>University of Rwanda</td>
+                <td>University students, staff &amp; dependents</td>
+                <td>Institutional &amp; member contributions</td>
+                <td>Public scheme co-pay structure</td>
+                <td>—</td>
+              </tr>
+              <tr id="row-private">
+                <td><strong>Private Voluntary</strong><br><span class="prose-muted">Various</span></td>
+                <td>National Insurance Council</td>
+                <td>Corporations, expats, complementary cover (~0.4% insured)</td>
+                <td>Varies by commercial package</td>
+                <td>Varies by commercial package</td>
+                <td>$196.50 / —</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: BENEFIT INCIDENCE ANALYSIS (THE EMPIRICAL SURPRISE) -->
+    <section id="sec-bia" aria-labelledby="title-bia">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · Empirical Findings</span>
+        <span class="dossier-meta">Chapter 5 · Benefit Incidence Analysis (EICV 2 &amp; 3, NHA)</span>
+      </div>
+
+      <h2 id="title-bia" class="section-title">The empirical surprise: despite fragmentation, public health spending reached rich and poor equally</h2>
+      <p class="standfirst">
+        Using nationally representative household surveys from 2005/06 and 2010/11, Dr. Hakuzimana ran Rwanda’s first Benefit Incidence Analysis—and overturned conventional expectations.
+      </p>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <h3 class="subhead">What is Benefit Incidence Analysis (BIA) in plain English?</h3>
+          <p class="prose">
+            Imagine the government spends billions of francs running public health centres and hospitals. <strong>Benefit Incidence Analysis</strong> asks a simple fairness question: <em>Who actually captures the monetary value of those public subsidies?</em>
+          </p>
+          <p class="prose">
+            To measure it, researchers sort all households into five equal income groups (quintiles, from poorest 20% to richest 20%), count how often each group visits public health centres and hospitals (from EICV surveys of 6,900 households in 2005/06 and 14,308 in 2010/11), and multiply visits by the public unit cost from National Health Accounts.
+          </p>
+
+          <div class="figure-card" style="margin-bottom: var(--space-md);">
+            <div class="dossier-meta">Interactive Concept · Concentration Index (CI)</div>
+            <h4 class="subhead" style="margin-top: var(--space-xs);">How to Read the Concentration Index (-1 to +1)</h4>
+            <p class="prose-muted" style="font-size: 0.9rem; margin-bottom: var(--space-sm);">
+              Click a scenario to see what different CI values mean on the equity scale:
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-toggle" id="ci-btn-poor" onclick="setCiExplainer(-0.25, 'poor')" aria-pressed="false">Pro-Poor (-0.25)</button>
+              <button type="button" class="btn btn-secondary btn-toggle active" id="ci-btn-rwanda" onclick="setCiExplainer(-0.01, 'rwanda')" aria-pressed="true">Rwanda 2011 (-0.010)</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="ci-btn-rich" onclick="setCiExplainer(0.25, 'rich')" aria-pressed="false">Pro-Rich (+0.25)</button>
+            </div>
+            <div style="position: relative; padding-top: var(--space-xs);">
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+                <span>-1.0 (Pro-Poor)</span>
+                <span>0.0 (Equal)</span>
+                <span>+1.0 (Pro-Rich)</span>
+              </div>
+              <div class="ci-scale-bar">
+                <div class="ci-left"></div>
+                <div class="ci-right"></div>
+                <div id="ci-marker" class="ci-marker" style="left: 49.5%;"></div>
+              </div>
+            </div>
+            <p id="ci-explainer-text" style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              <strong>Rwanda 2011 (CI = -0.010, SE = 0.018):</strong> Statistically indistinguishable from zero. Public healthcare benefits were distributed evenly across rich and poor households—unlike studies in Malawi, Uganda, Ghana, Tanzania, and South Africa that found pro-rich hospital bias.
+            </p>
+          </div>
+
+          <div class="aside-box">
+            <span class="tag-chip tag-chip-positive">Key Discovery · Need vs. Use</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.94rem;">
+              When Dr. Hakuzimana compared service benefits against <strong>self-reported healthcare need</strong>, households in the <strong>lowest income quintile (poorest 20%) used slightly more services than their share of need</strong> in both 2006 and 2011—validating Rwanda’s investments in rural health centres, CBHI enrolment, and community health workers.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <div class="dossier-meta">Data Evidence · Table 5.5</div>
+              <h3 class="subhead" style="margin: 0;">Concentration Indices by Level &amp; Type of Care</h3>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);" role="group" aria-label="Filter BIA chart year">
+              <button type="button" class="btn btn-secondary btn-toggle active" id="bia-btn-both" onclick="updateBiaChart('both')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.85rem;" aria-pressed="true">2006 vs 2011</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="bia-btn-2006" onclick="updateBiaChart('2006')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.85rem;" aria-pressed="false">2006 Only</button>
+              <button type="button" class="btn btn-secondary btn-toggle" id="bia-btn-2011" onclick="updateBiaChart('2011')" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.85rem;" aria-pressed="false">2011 Only</button>
+            </div>
+          </div>
+
+          <p class="prose-muted" style="font-size: 0.9rem; margin-bottom: var(--space-sm);">
+            All Concentration Index (CI) values hover near <strong>0.00</strong> (with standard errors spanning zero), showing no statistically significant pro-rich or pro-poor bias across health centres, hospitals, outpatient, or inpatient care.
+          </p>
+
+          <div class="chart-box" style="min-height: 320px;">
+            <canvas id="biaChart" aria-label="Grouped bar chart of Concentration Indices in 2006 and 2011 across levels of care"></canvas>
+          </div>
+
+          <details class="method-drawer" style="margin-top: var(--space-md);">
+            <summary>Methodology Note: Why 2005/06 &amp; 2010/11 Surveys Were Used</summary>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem; color: var(--on-surface);">
+              Although later household surveys (EICV 4, 5, and 6) exist, they omitted the exact variable specifying the place of consultation (health centre vs. hospital) needed for a facility-disaggregated BIA. Therefore, Dr. Hakuzimana used EICV 2 (2005/06) and EICV 3 (2010/11) paired with 2006 and 2009/10 National Health Accounts, and recommends restoring that variable in future surveys to measure today’s reality.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: POLICY ROADMAP & KNOWLEDGE CHECK -->
+    <section id="sec-policy" aria-labelledby="title-policy">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · Policy &amp; Review</span>
+        <span class="dossier-meta">Chapter 6 Recommendations · Knowledge Check</span>
+      </div>
+
+      <h2 id="title-policy" class="section-title">Protecting the gains: four policy reforms to move Rwanda closer to UHC</h2>
+      <p class="standfirst">
+        Equitable service use in 2006 and 2011 is a major achievement—but fragmentation still threatens financial sustainability, exposes CBHI to deficits, and burdens poor households with co-payments.
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <div class="policy-card">
+          <span class="index-num">REFORM 01 · REVENUE RAISING</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Expand Domestic Fiscal Space</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            Reduce vulnerability to unpredictable external donor shocks (~42.4% of CHE) by sustaining diversified domestic levies—including telecom, tourism, and traffic-fine earmarks enacted in 2019/2020—and reviewing corporate tax exemptions that narrow the tax base.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <span class="index-num">REFORM 02 · RESOURCE POOLING</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Strengthen Risk Equalisation</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            Bridge the 31× funding-per-capita gap between CBHI ($3.64) and RSSB ($112.50) by enforcing and scaling cross-subsidisation transfers across pools and harmonising benefit packages (including essential vs. branded drug lists) over time.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <span class="index-num">REFORM 03 · STRATEGIC PURCHASING</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Replace Fee-for-Service</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            Move away from open-ended Fee-for-Service billing—which encourages overprovision and drives CBHI deficits—toward <strong>capitation</strong> at primary health centres and <strong>Diagnosis-Related Groups (DRGs)</strong> at hospitals, backed by a stronger National Health Insurance Council (NHIC).
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <span class="index-num">REFORM 04 · FINANCIAL PROTECTION</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Cap Regressive Co-Payments</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            Flat co-payments (RWF 200 at health centres; 10–15% uncapped at hospitals) and ambulance transport fees remain regressive barriers. Introducing maximum co-payment caps and widening exemptions protects low-income families.
+          </p>
+        </div>
+      </div>
+
+      <!-- Beginner-Friendly Knowledge Check -->
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="dossier-meta">Interactive Review · Beginner Knowledge Check</div>
+            <h3 class="subhead" style="margin: 0;">Test Your Understanding of Rwanda’s Health Financing System</h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="tag-chip tag-chip-secondary" id="quiz-score-badge">Score: 0 / 5 answered</span>
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)" style="min-height: 36px; padding: var(--space-xs) var(--space-sm); font-size: 0.85rem;">Reset Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+      </div>
+    </section>
+
+    <!-- SOURCES & CREDITS -->
+    <footer class="dossier-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">Sources &amp; Attribution</span>
+        <span class="dossier-meta">Primary Academic Source</span>
+      </div>
+      <p style="margin: 0 0 var(--space-xs) 0;">
+        <strong>Primary Source:</strong> Hakuzimana, A. (2025). <em>A critical assessment of the Rwandan health financing system: implications for health service utilisation.</em> PhD Thesis, Health Economics Division, School of Public Health and Family Medicine, University of Cape Town (Supervised by Prof. John Ele-Ojo Ataguba, Dr. Amaresh/Amarech Obse, and Dr. Lucy Cunnama).
+      </p>
+      <p style="margin: 0;">
+        <strong>Underlying Datasets Cited in the Thesis:</strong> National Institute of Statistics of Rwanda (NISR) Integrated Household Living Conditions Surveys (EICV 2, 2005/06; EICV 3, 2010/11); Rwanda Ministry of Health National Health Accounts (2006, 2009/10) &amp; Health Resources Tracking Tool (HRTT, 2010/11–2019/20); Rwanda Social Security Board (RSSB) annual statistics; World Bank &amp; WHO Global Health Expenditure Database.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Helper to read CSS custom properties so charts match the design tokens
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // 1. UHC CUBE INTERACTION
+    var uhcData = {
+      pop: {
+        tag: `Dimension 1 of 3 · Width`,
+        title: `Population Coverage: High enrolment, segmented pools`,
+        text: `By 2021/22, 93.3% of Rwandans held health insurance—led by Community-Based Health Insurance (CBHI, 86.9%) for rural and informal households, RSSB Medical Scheme (5%) for formal workers, plus Military Medical Insurance and private plans. However, separate pools mean rich and poor groups do not share financial risk equally.`
+      },
+      serv: {
+        tag: `Dimension 2 of 3 · Depth`,
+        title: `Service Coverage: Comprehensive clinics, uneven drug lists`,
+        text: `The Ministry of Health defines clear packages at every tier: a Minimum Package of Activities (MPA) at 510 health centres and a Complementary Package (CPA) at 40 district hospitals, plus six vertical programs (HIV, TB, malaria, immunization, maternal/child health, contraception). Yet CBHI only reimburses generic essential medicines at public facilities, whereas RSSB and other schemes also reimburse branded medicines.`
+      },
+      cost: {
+        tag: `Dimension 3 of 3 · Height`,
+        title: `Financial Protection: Low OOP overall, but co-payments sting`,
+        text: `Out-of-pocket (OOP) spending fell from 11% of Current Health Expenditure in 2010/11 to 4.5% in 2019/20, reducing catastrophic bills. Still, uncapped percentage co-payments (10% at hospitals for CBHI; 15% across all levels for RSSB and MMI) plus a RWF 200 health-centre fee act as regressive barriers for poor households.`
+      }
+    };
+
+    function selectUhcDimension(key) {
+      var info = uhcData[key];
+      if (!info) return;
+      var tagEl = document.getElementById('uhc-detail-tag');
+      var titleEl = document.getElementById('uhc-detail-title');
+      var textEl = document.getElementById('uhc-detail-text');
+      if (tagEl) tagEl.textContent = info.tag;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+
+      var keys = [`pop`, `serv`, `cost`];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var btn = document.getElementById(`uhc-btn-` + k);
+        var face = document.getElementById(`cube-face-` + k);
+        var isSel = (k === key);
+        if (btn) {
+          btn.classList.toggle(`active`, isSel);
+          btn.setAttribute(`aria-pressed`, isSel ? `true` : `false`);
+        }
+        if (face) {
+          face.style.opacity = isSel ? `1` : `0.55`;
+        }
+      }
+    }
+
+    // 2. GLOBAL FRAGMENTATION EXAMPLES
+    var countryExamples = {
+      rwanda: {
+        title: `Rwanda: Merged 30 district CBHI pools in 2015, yet scheme tiers remain`,
+        badge: `Sub-Saharan Africa`,
+        body: `Before 2015, Rwanda’s Community-Based Health Insurance operated across 30 separate district pools. Transferring CBHI management to the Rwanda Social Security Board (RSSB) in 2015 consolidated those geographic pools, improving portability nationwide. However, CBHI still operates separately from the RSSB formal-sector scheme, MMI, private insurers, and vertical donor programs.`
+      },
+      tanzania: {
+        title: `Tanzania & Senegal: Hundreds of tiny, disconnected local pools`,
+        badge: `Sub-Saharan Africa`,
+        body: `Dr. Hakuzimana’s review notes that Tanzania operated 169 separate risk pools and Senegal operated 650 community pools without cross-subsidisation or portability—meaning insured patients in Senegal could not even use their coverage if they fell sick after moving to another area. Small pools also struggle to survive high medical claims.`
+      },
+      china: {
+        title: `China: Disparities across three major public insurance tiers`,
+        badge: `East Asia`,
+        body: `China expanded coverage dramatically but split its population across three distinct schemes—Urban Employee Basic Medical Insurance (UEBMI), Urban Resident Basic Medical Insurance (URBMI), and the New Rural Cooperative Medical System (NRCMS)—each with different benefit generosity, reimbursement rates, and utilization patterns.`
+      },
+      usa: {
+        title: `United States: Commoditised care and fragmented payer silos`,
+        badge: `OECD / North America`,
+        body: `Proponents argue multiple private insurers give patients choice, but empirical evidence from the US shows that fragmented payers and fee-for-service billing without unified coordination drive higher administrative costs, disjointed patient care, and poorer health outcomes per dollar spent.`
+      }
+    };
+
+    function selectCountryExample(key) {
+      var ex = countryExamples[key];
+      if (!ex) return;
+      var t = document.getElementById('ex-title');
+      var b = document.getElementById('ex-badge');
+      var p = document.getElementById('ex-body');
+      if (t) t.textContent = ex.title;
+      if (b) b.textContent = ex.badge;
+      if (p) p.textContent = ex.body;
+
+      var keys = [`rwanda`, `tanzania`, `china`, `usa`];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById(`ex-btn-` + keys[i]);
+        if (btn) {
+          var active = (keys[i] === key);
+          btn.classList.toggle(`active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      }
+    }
+
+    // 3. INTERACTIVE FUND FLOW EXPLORER
+    var flowDetails = {
+      'all': {
+        tag: `Full Architecture`,
+        title: `System Overview: Four Streams Converging on Public Facilities`,
+        text: `A single public hospital or health centre in Rwanda receives money through multiple uncoordinated pipelines: government line-item budgets for salaries, performance-based bonuses, fee-for-service reimbursements from separate insurers, off-budget donor disease projects (dashed lines), and patient co-payments. Click any box above to examine its specific role and fragmentation risk.`
+      },
+      'src-tax': {
+        tag: `Revenue Source`,
+        title: `General Tax Revenues (Rwanda Revenue Authority)`,
+        text: `Health receives roughly 15.3% of the total government budget (2019/20), supplemented by earmarked CBHI subsidies added in 2019–2020 (such as vehicle inspection fees, traffic fines, tourism shares, and a 0.5% net salary solidarity contribution).`
+      },
+      'src-hh': {
+        tag: `Revenue Source`,
+        title: `Household & Employer Insurance Contributions`,
+        text: `Formal employees and employers pay 15% of basic salary to RSSB (split 7.5%/7.5%) or 22.5% to MMI (5%/17.5%). Informal households pay stratified annual CBHI premiums (RWF 3,000 or RWF 7,000 per person based on Ubudehe wealth categories).`
+      },
+      'src-donor': {
+        tag: `Revenue Source · Fragmentation Risk`,
+        title: `External Donors (42.4% of Current Health Expenditure)`,
+        text: `While donor reliance dropped from 68% (2010/11) to 42.4% (2019/20), external funding—especially US-managed projects and the Global Fund—still finances major disease programs and Category I CBHI subsidies. Separate reporting rules and unpredictability create planning challenges.`
+      },
+      'src-oop': {
+        tag: `Revenue Source · Regressive`,
+        title: `Direct Out-of-Pocket Payments (4.5% of CHE)`,
+        text: `Paid directly at clinics by uninsured individuals or through insurance co-payments. Even at 4.5% of CHE (HRTT 2019/20), out-of-pocket charges are the most regressive financing source because low-income patients pay the same flat fees or uncapped percentages.`
+      },
+      'pool-gov': {
+        tag: `Pooling Agent`,
+        title: `MINECOFIN, Ministry of Health & District Authorities`,
+        text: `Public tax revenues are allocated via fiscal decentralisation rules (block grants and earmarked transfers) to pay core staff salaries, facility construction, equipment, and Pay-for-Performance incentives.`
+      },
+      'pool-cbhi': {
+        tag: `Largest Pool · Underfunded`,
+        title: `CBHI (Mutuelles de Santé) Managed by RSSB`,
+        text: `Covers 86.9% of Rwandans—mostly rural and informal-sector families. Despite being transferred to RSSB in 2015 and receiving a mandatory 10% cross-subsidy from RSSB Medical Scheme (plus 5–15% from other insurers), CBHI held only US$3.64 per capita in 2019 and ran an RWF 24.5B deficit.`
+      },
+      'pool-rssb': {
+        tag: `Formal Pool · High Capacity`,
+        title: `RSSB Medical Scheme (formerly RAMA)`,
+        text: `Covers ~5% of the population (civil servants, pensioners, and private firms) with US$112.50 per capita in 2019—roughly 31× CBHI’s per-capita budget. Contributes 10% of annual revenues to cross-subsidise CBHI.`
+      },
+      'pool-mmi': {
+        tag: `Formal Pool`,
+        title: `Military Medical Insurance (MMI) & MIS-UR`,
+        text: `MMI (overseen by Ministry of Defense) serves military, police, and correctional staff with strong per-capita funding (US$59 in 2012). MIS-UR serves University of Rwanda students and staff.`
+      },
+      'pool-priv': {
+        tag: `Commercial Pools`,
+        title: `Private Voluntary Health Insurance`,
+        text: `Serves corporate employees and expatriates (US$196.50 per capita in 2012) with commercial benefit packages and access to private urban clinics.`
+      },
+      'pool-donor': {
+        tag: `Parallel Pool · Fragmentation Risk`,
+        title: `Off-Budget Vertical Project Pools`,
+        text: `Some donor-funded initiatives operate outside government treasury channels, managing their own staff, commodities, and reporting lines. Facility interviewees noted donor projects can cover up to 50% of certain facility operating costs.`
+      },
+      'pay-line': {
+        tag: `Provider Payment`,
+        title: `Line-Item Budgets (Input-Based)`,
+        text: `Government funds pay directly for permanent staff salaries, infrastructure, and operational line items at public hospitals and health centres.`
+      },
+      'pay-pbf': {
+        tag: `Provider Payment`,
+        title: `Pay-for-Performance (PBF)`,
+        text: `Bonus payments linked to verified clinical quality and output indicators (such as supervised deliveries and vaccinations), credited with boosting primary care supervision and maternal care.`
+      },
+      'pay-ffs': {
+        tag: `Provider Payment · Cost Risk`,
+        title: `Fee-for-Service (All Insurance Schemes)`,
+        text: `Health centres and hospitals submit individual itemised bills to each insurer for every consultation, test, and drug. Because fee-for-service rewards higher service volume, it drives cost escalation—prompting reforms toward capitation and DRGs.`
+      },
+      'pay-vert': {
+        tag: `Provider Payment`,
+        title: `Disease-Specific Aid & Commodities`,
+        text: `Targeted funding and supplies for HIV/AIDS, tuberculosis, malaria, immunization, maternal/child health, and contraception. Rwanda integrates these six programs into its core public benefits package.`
+      },
+      'pay-oop': {
+        tag: `Provider Payment`,
+        title: `Point-of-Care Fees & Co-payments`,
+        text: `Collected directly by health facilities: RWF 200 at health centres and 10% of hospital bills for CBHI (Categories II–IV), or 15% of total bills for RSSB and MMI members.`
+      },
+      'prov-hosp': {
+        tag: `Tertiary & Secondary Care`,
+        title: `Public Referral, Provincial & District Hospitals`,
+        text: `Includes 8 national referral/teaching hospitals, 4 provincial hospitals, and 40 district hospitals delivering the Complementary Package of Activities (CPA)—surgery, caesarean sections, imaging, and inpatient care.`
+      },
+      'prov-hc': {
+        tag: `Primary Care Backbone`,
+        title: `510 Health Centres & 1,222 Health Posts`,
+        text: `Over 80% of all Rwandan facilities are public or government-subsidised, with primary care facilities spread evenly across sectors and cells. This dense public network is key to why poor citizens can still access care equitably.`
+      },
+      'prov-priv': {
+        tag: `Private Sector`,
+        title: `Private For-Profit Clinics & Hospitals`,
+        text: `Includes 8 private hospitals, 164 clinics/polyclinics, and 115 dispensaries (2022), concentrated mostly in Kigali and urban centres. Selectively contracted by insurers rather than automatically enrolled.`
+      }
+    };
+
+    function selectFlowNode(nodeId) {
+      var detail = flowDetails[nodeId] || flowDetails['all'];
+      var titleEl = document.getElementById('flow-detail-title');
+      var tagEl = document.getElementById('flow-detail-tag');
+      var textEl = document.getElementById('flow-detail-text');
+      if (titleEl) titleEl.textContent = detail.title;
+      if (tagEl) tagEl.textContent = detail.tag;
+      if (textEl) textEl.textContent = detail.text;
+
+      var allNodes = document.querySelectorAll('.flow-node');
+      var allEdges = document.querySelectorAll('.flow-edge');
+
+      if (nodeId === 'all') {
+        allNodes.forEach(function(n) {
+          n.classList.remove('node-active', 'node-dim');
+        });
+        allEdges.forEach(function(e) {
+          e.classList.remove('edge-active', 'edge-dim');
+        });
+        return;
+      }
+
+      var connectedNodes = {};
+      connectedNodes[nodeId] = true;
+
+      allEdges.forEach(function(edge) {
+        var list = (edge.getAttribute('data-nodes') || '').split(',');
+        if (list.indexOf(nodeId) !== -1) {
+          edge.classList.add('edge-active');
+          edge.classList.remove('edge-dim');
+          for (var i = 0; i < list.length; i++) {
+            connectedNodes[list[i]] = true;
+          }
+        } else {
+          edge.classList.remove('edge-active');
+          edge.classList.add('edge-dim');
+        }
+      });
+
+      allNodes.forEach(function(node) {
+        var id = node.id.replace('node-', '');
+        if (id === nodeId) {
+          node.classList.add('node-active');
+          node.classList.remove('node-dim');
+        } else if (connectedNodes[id]) {
+          node.classList.remove('node-active', 'node-dim');
+        } else {
+          node.classList.remove('node-active');
+          node.classList.add('node-dim');
+        }
+      });
+    }
+
+    // 4. INTERACTIVE SCHEME SIMULATOR & TABLE HIGHLIGHT
+    var schemeSimData = {
+      cbhi1: {
+        premium: `RWF 0 paid by household`,
+        premiumNote: `RWF 3,000/person/year is 100% subsidised by the Government and donors (e.g., Global Fund).`,
+        hcCopay: `RWF 0 (Exempted)`,
+        hcCopayNote: `Category I members are exempted from clinic co-payments, though ambulance transport (10% of RWF 400/km) still applies.`,
+        hospCopay: `RWF 0 (Exempted)`,
+        hospCopayNote: `Category I members are exempt from the 10% hospital co-payment, reducing catastrophic hospital bills.`,
+        percap: `US$ 3.64 / person (2019)`,
+        percapNote: `Covers essential generic medicines at public facilities; vertical programs (HIV, TB, malaria, vaccines) are funded separately.`
+      },
+      cbhi23: {
+        premium: `RWF 3,000 / person / year`,
+        premiumNote: `All members of the household must enrol and pay in full before using CBHI coverage.`,
+        hcCopay: `RWF 200 flat fee (~US$ 0.25)`,
+        hcCopayNote: `Flat fee per visit at public health centres; regressive because poor and middle-income pay the identical amount.`,
+        hospCopay: `RWF 5,000 (10% of RWF 50,000)`,
+        hospCopayNote: `Patients pay 10% of hospital bills with no maximum cap—making severe or prolonged hospital stays costly.`,
+        percap: `US$ 3.64 / person (2019)`,
+        percapNote: `Covers essential generic medicines at public facilities; CBHI experienced RWF 24.5B deficit in 2019.`
+      },
+      cbhi4: {
+        premium: `RWF 7,000 / person / year`,
+        premiumNote: `Highest Ubudehe tier within CBHI; paid per individual across the entire household.`,
+        hcCopay: `RWF 200 flat fee (~US$ 0.25)`,
+        hcCopayNote: `Identical flat fee at public health centres for primary care services (MPA).`,
+        hospCopay: `RWF 5,000 (10% of RWF 50,000)`,
+        hospCopayNote: `Patients pay 10% of the hospital bill plus 10% of ambulance mileage if transferred.`,
+        percap: `US$ 3.64 / person (2019)`,
+        percapNote: `Limited to generic essential medicines at public facilities; private clinics generally require selective contracting.`
+      },
+      rssb: {
+        premium: `15% of basic monthly salary`,
+        premiumNote: `Split equally: 7.5% deducted from employee salary + 7.5% paid by employer. Pool transfers 10% of income to subsidise CBHI.`,
+        hcCopay: `15% of medical &amp; drug bill`,
+        hcCopayNote: `RSSB Medical Scheme applies a 15% co-payment at all levels of care, including prescribed medicines.`,
+        hospCopay: `RWF 7,500 (15% of RWF 50,000)`,
+        hospCopayNote: `15% co-payment on hospital bills, with access to public hospitals and selectively contracted private clinics.`,
+        percap: `US$ 112.50 / person (2019)`,
+        percapNote: `Roughly 31× CBHI’s per-capita funding; covers both generic and branded drugs on the RHIA reimbursable list.`
+      },
+      mmi: {
+        premium: `22.5% of basic monthly salary`,
+        premiumNote: `5% paid by the military/police/correctional member + 17.5% paid by the employer (Government).`,
+        hcCopay: `15% of service costs`,
+        hcCopayNote: `15% co-payment applies to covered medical services and medicines.`,
+        hospCopay: `RWF 7,500 (15% of RWF 50,000)`,
+        hospCopayNote: `15% co-payment on hospital care; covers military, national police, correctional services, and dependents.`,
+        percap: `US$ 59.00 / person (2012)`,
+        percapNote: `Strong financial capacity per member, though 2012 administrative costs reached 54% under fee-for-service billing.`
+      },
+      private: {
+        premium: `Variable commercial premium`,
+        premiumNote: `Paid by private corporations, international NGOs, or individuals; commercial insurers also contribute statutory cross-subsidies to CBHI.`,
+        hcCopay: `Varies by private policy`,
+        hcCopayNote: `Packages are tailored and confidential; often used in urban Kigali private clinics or as complementary cover.`,
+        hospCopay: `Varies by private policy`,
+        hospCopayNote: `Reimbursement rules and caps depend on the corporate plan contract.`,
+        percap: `US$ 196.50 / person (2012)`,
+        percapNote: `Highest per-capita spending pool (~45× CBHI in 2012), covering <1% of the population.`
+      }
+    };
+
+    function updateSchemeSimulator() {
+      var profEl = document.getElementById('sim-profile');
+      var careEl = document.getElementById('sim-care');
+      if (!profEl || !careEl) return;
+      var prof = profEl.value;
+      var care = careEl.value;
+      var data = schemeSimData[prof];
+      if (!data) return;
+
+      var premEl = document.getElementById('sim-out-premium');
+      var premNoteEl = document.getElementById('sim-out-premium-note');
+      var copayEl = document.getElementById('sim-out-copay');
+      var copayNoteEl = document.getElementById('sim-out-copay-note');
+      var percapEl = document.getElementById('sim-out-percap');
+      var percapNoteEl = document.getElementById('sim-out-percap-note');
+
+      if (premEl) premEl.textContent = data.premium;
+      if (premNoteEl) premNoteEl.textContent = data.premiumNote;
+      if (copayEl) {
+        copayEl.innerHTML = (care === 'hc') ? data.hcCopay : data.hospCopay;
+        copayEl.style.color = (prof === 'cbhi1') ? getToken('--positive') : getToken('--on-surface');
+      }
+      if (copayNoteEl) copayNoteEl.textContent = (care === 'hc') ? data.hcCopayNote : data.hospCopayNote;
+      if (percapEl) percapEl.textContent = data.percap;
+      if (percapNoteEl) percapNoteEl.textContent = data.percapNote;
+    }
+
+    function highlightSchemeRow(scheme) {
+      var ids = [`cbhi`, `rssb`, `mmi`, `misur`, `private`];
+      for (var i = 0; i < ids.length; i++) {
+        var row = document.getElementById(`row-` + ids[i]);
+        if (row) {
+          row.classList.toggle(`row-highlight`, ids[i] === scheme);
+        }
+      }
+    }
+
+    // 5. BENEFIT INCIDENCE ANALYSIS (BIA) INTERACTION & CHARTS
+    function setCiExplainer(val, mode) {
+      var marker = document.getElementById('ci-marker');
+      var textEl = document.getElementById('ci-explainer-text');
+      if (marker) {
+        var pct = ((val + 1) / 2) * 100;
+        marker.style.left = `calc(${pct}% - 2px)`;
+      }
+      var msgs = {
+        poor: `<strong>Pro-Poor (e.g., CI = -0.25):</strong> Lower-income households capture a larger share of public health subsidies than their population share—meaning government clinics disproportionately serve the poor.`,
+        rwanda: `<strong>Rwanda 2011 (CI = -0.010, SE = 0.018):</strong> Statistically indistinguishable from zero. Public healthcare benefits were distributed evenly across rich and poor households—unlike studies in Malawi, Uganda, Ghana, Tanzania, and South Africa that found pro-rich hospital bias.`,
+        rich: `<strong>Pro-Rich (e.g., CI = +0.25):</strong> Wealthier households capture most of the public health budget—a common pattern in countries where expensive urban hospitals absorb public subsidies while poor citizens face user-fee barriers.`
+      };
+      if (textEl && msgs[mode]) textEl.innerHTML = msgs[mode];
+
+      var modes = [`poor`, `rwanda`, `rich`];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById(`ci-btn-` + modes[i]);
+        if (btn) {
+          var isSel = (modes[i] === mode);
+          btn.classList.toggle(`active`, isSel);
+          btn.setAttribute(`aria-pressed`, isSel ? `true` : `false`);
+        }
+      }
+    }
+
+    var biaChartInstance = null;
+    function updateBiaChart(mode) {
+      if (!biaChartInstance) return;
+      if (mode === 'both') {
+        biaChartInstance.data.datasets[0].hidden = false;
+        biaChartInstance.data.datasets[1].hidden = false;
+      } else if (mode === '2006') {
+        biaChartInstance.data.datasets[0].hidden = false;
+        biaChartInstance.data.datasets[1].hidden = true;
+      } else {
+        biaChartInstance.data.datasets[0].hidden = true;
+        biaChartInstance.data.datasets[1].hidden = false;
+      }
+      biaChartInstance.update();
+
+      var modes = [`both`, `2006`, `2011`];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById(`bia-btn-` + modes[i]);
+        if (btn) {
+          var isSel = (modes[i] === mode);
+          btn.classList.toggle(`active`, isSel);
+          btn.setAttribute(`aria-pressed`, isSel ? `true` : `false`);
+        }
+      }
+    }
+
+    // 6. BEGINNER KNOWLEDGE CHECK QUIZ
+    var quizQuestions = [
+      {
+        q: `What does "fragmentation" mean in a country's health financing system?`,
+        options: [
+          `Clinics run out of medicine during rainy seasons`,
+          `Multiple separate funding pools and payers operate with different rules, benefit packages, and little risk sharing across them`,
+          `The Ministry of Health builds too many rural health posts`
+        ],
+        correct: 1,
+        explanation: `Correct! Fragmentation occurs when money is split across separate pools (e.g., CBHI, formal-sector plans, private plans, and vertical donor projects) with limited cross-subsidisation or coordination.`
+      },
+      {
+        q: `Which of Rwanda's insurance schemes covers the largest share of the population (86.9%), yet has the smallest funding per person?`,
+        options: [
+          `Community-Based Health Insurance (CBHI / Mutuelles de Santé)`,
+          `RSSB Medical Scheme (formerly RAMA)`,
+          `Military Medical Insurance (MMI)`
+        ],
+        correct: 0,
+        explanation: `Correct! CBHI covers 86.9% of Rwandans (mostly rural and informal-sector families) but had only US$3.64 per capita in 2019—compared to US$112.50 per capita in the RSSB Medical Scheme.`
+      },
+      {
+        q: `Why does Dr. Hakuzimana warn against relying on Fee-for-Service (FFS) to pay clinics across all insurance schemes?`,
+        options: [
+          `Fee-for-service prevents patients from visiting district hospitals`,
+          `Fee-for-service incentivises providers to maximise billable procedures, driving cost escalation and scheme deficits`,
+          `Fee-for-service is only legal for private clinics in Kigali`
+        ],
+        correct: 1,
+        explanation: `Correct! Under fee-for-service, providers earn more when they bill more visits, tests, and drugs. Replacing FFS with capitation (at health centres) and DRGs (at hospitals) helps contain costs.`
+      },
+      {
+        q: `What did Dr. Hakuzimana's Benefit Incidence Analysis (BIA) discover about public healthcare use in Rwanda in 2006 and 2011?`,
+        options: [
+          `Only the wealthiest 20% used public hospitals and clinics`,
+          `Concentration Indices were statistically zero—public services were used equitably across rich and poor groups`,
+          `Health centres closed down after CBHI was introduced`
+        ],
+        correct: 1,
+        explanation: `Correct! Despite financing fragmentation, Concentration Indices in 2006 (0.021) and 2011 (-0.010) were not statistically different from zero, and the poorest quintile used slightly more services than their share of need.`
+      },
+      {
+        q: `Which policy combination does the thesis recommend to strengthen Rwanda's progress toward Universal Health Coverage?`,
+        options: [
+          `Abolish all taxes and rely 100% on out-of-pocket patient fees`,
+          `Increase domestic fiscal space, expand cross-subsidisation across pools, shift to capitation/DRGs, and cap regressive co-payments`,
+          `Limit insurance coverage solely to civil servants and military families`
+        ],
+        correct: 1,
+        explanation: `Correct! Strengthening domestic revenues reduces donor vulnerability, stronger cross-subsidies support CBHI, capitation/DRGs curb cost inflation, and co-payment caps protect low-income households.`
+      }
+    ];
+
+    var quizAnswers = {};
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var item = quizQuestions[i];
+        var card = document.createElement('div');
+        card.className = 'aside-box';
+        card.style.borderRadius = 'var(--rounded-lg)';
+
+        var qHeader = document.createElement('div');
+        qHeader.innerHTML = `<span class="index-num">QUESTION 0${i + 1}</span><h4 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm) 0;">${item.q}</h4>`;
+        card.appendChild(qHeader);
+
+        var optList = document.createElement('div');
+        optList.style.display = 'flex';
+        optList.style.flexDirection = 'column';
+        optList.style.gap = 'var(--space-xs)';
+
+        for (var j = 0; j < item.options.length; j++) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.id = `quiz-q${i}-opt${j}`;
+          btn.textContent = item.options[j];
+          btn.setAttribute('onclick', `answerQuiz(${i}, ${j})`);
+          optList.appendChild(btn);
+        }
+        card.appendChild(optList);
+
+        var fb = document.createElement('div');
+        fb.id = `quiz-fb-${i}`;
+        fb.className = 'quiz-feedback';
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      }
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      var item = quizQuestions[qIdx];
+      if (!item) return;
+      var isCorrect = (optIdx === item.correct);
+      quizAnswers[qIdx] = isCorrect;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.getElementById(`quiz-q${qIdx}-opt${j}`);
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.remove('opt-correct', 'opt-wrong');
+          if (j === item.correct) {
+            btn.classList.add('opt-correct');
+          } else if (j === optIdx && !isCorrect) {
+            btn.classList.add('opt-wrong');
+          }
+        }
+      }
+
+      var fb = document.getElementById(`quiz-fb-${qIdx}`);
+      if (fb) {
+        fb.className = 'quiz-feedback visible ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+        fb.textContent = isCorrect
+          ? item.explanation
+          : `Not quite. ` + item.explanation.replace(`Correct! `, ``);
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      var answered = Object.keys(quizAnswers).length;
+      var correctCount = 0;
+      for (var k in quizAnswers) {
+        if (Object.prototype.hasOwnProperty.call(quizAnswers, k) && quizAnswers[k]) {
+          correctCount++;
+        }
+      }
+      var badge = document.getElementById('quiz-score-badge');
+      if (badge) {
+        badge.textContent = `Score: ${correctCount} / ${quizQuestions.length} (${answered} answered)`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Quiz`;
+      }
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    // 7. INITIALIZE CHARTS & UI ON LOAD
+    window.addEventListener('DOMContentLoaded', function() {
+      var c1 = getToken('--data-1');
+      var c2 = getToken('--data-2');
+      var c3 = getToken('--data-3');
+      var c4 = getToken('--data-4');
+      var ink = getToken('--on-surface');
+      var muted = getToken('--on-surface-variant');
+      var gridColor = getToken('--outline-variant');
+      var fontLabel = getToken('--font-label');
+
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = fontLabel;
+        Chart.defaults.color = ink;
+
+        // Chart 1: Funding Shift (Table 2.2)
+        var ctxShift = document.getElementById('fundingShiftChart');
+        if (ctxShift) {
+          new Chart(ctxShift, {
+            type: 'bar',
+            data: {
+              labels: [`2010/11`, `2015/16`, `2019/20`],
+              datasets: [
+                {
+                  label: `Domestic Health Expenditure (% CHE)`,
+                  data: [32, 52, 57.6],
+                  backgroundColor: c1
+                },
+                {
+                  label: `External Donor Expenditure (% CHE)`,
+                  data: [68, 48, 42.4],
+                  backgroundColor: c2
+                },
+                {
+                  label: `Out-of-Pocket Share (% CHE)`,
+                  data: [11, 8, 4.5],
+                  backgroundColor: c4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      return `${ctx.dataset.label}: ${ctx.parsed.y}%`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 80,
+                  grid: { color: gridColor },
+                  ticks: { callback: function(v) { return v + `%`; } }
+                },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+
+        // Chart 2: Per Capita Funding (Table 2.5)
+        var ctxPerCap = document.getElementById('perCapitaChart');
+        if (ctxPerCap) {
+          new Chart(ctxPerCap, {
+            type: 'bar',
+            data: {
+              labels: [`CBHI (Mutuelles)`, `RSSB Medical (RAMA)`, `Military (MMI)`, `Private Schemes`],
+              datasets: [
+                {
+                  label: `2012 (USD / person)`,
+                  data: [4.30, 39.22, 59.00, 196.50],
+                  backgroundColor: c1
+                },
+                {
+                  label: `2019 (USD / person)`,
+                  data: [3.64, 112.50, null, null],
+                  backgroundColor: c2
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      if (ctx.parsed.x === null) return `${ctx.dataset.label}: N/A`;
+                      return `${ctx.dataset.label}: $${ctx.parsed.x.toFixed(2)}`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: { callback: function(v) { return `$` + v; } }
+                },
+                y: { grid: { display: false } }
+              }
+            }
+          });
+        }
+
+        // Chart 3: Administrative Costs (Table 2.6)
+        var ctxAdmin = document.getElementById('adminCostChart');
+        if (ctxAdmin) {
+          new Chart(ctxAdmin, {
+            type: 'bar',
+            data: {
+              labels: [`CBHI`, `Private Insurance`, `RSSB Medical`, `Military (MMI)`],
+              datasets: [
+                {
+                  label: `Administrative Cost (% of scheme expenditure, 2012)`,
+                  data: [15.27, 16.77, 49.18, 54.00],
+                  backgroundColor: [c3, c1, c2, c4]
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      return `Admin cost: ${ctx.parsed.y}%`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 65,
+                  grid: { color: gridColor },
+                  ticks: { callback: function(v) { return v + `%`; } }
+                },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+
+        // Chart 4: BIA Concentration Index (Table 5.5)
+        var ctxBia = document.getElementById('biaChart');
+        if (ctxBia) {
+          biaChartInstance = new Chart(ctxBia, {
+            type: 'bar',
+            data: {
+              labels: [`All Care`, `Health Centre`, `Hospital`, `Outpatient`, `Inpatient`],
+              datasets: [
+                {
+                  label: `2006 (EICV 2)`,
+                  data: [0.021, 0.003, 0.040, -0.001, 0.010],
+                  backgroundColor: c1
+                },
+                {
+                  label: `2011 (EICV 3)`,
+                  data: [-0.010, -0.012, -0.007, 0.002, -0.035],
+                  backgroundColor: c2
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12 } },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      var seMap2006 = [0.017, 0.014, 0.046, 0.004, 0.062];
+                      var seMap2011 = [0.018, 0.007, 0.040, 0.003, 0.054];
+                      var se = ctx.datasetIndex === 0 ? seMap2006[ctx.dataIndex] : seMap2011[ctx.dataIndex];
+                      return `${ctx.dataset.label}: CI = ${ctx.parsed.y.toFixed(3)} (SE = ${se.toFixed(3)})`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  min: -0.08,
+                  max: 0.08,
+                  grid: { color: gridColor },
+                  title: {
+                    display: true,
+                    text: `Concentration Index (- = Pro-Poor, + = Pro-Rich)`,
+                    color: muted
+                  }
+                },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+      }
+
+      updateSchemeSimulator();
+      renderQuiz();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
